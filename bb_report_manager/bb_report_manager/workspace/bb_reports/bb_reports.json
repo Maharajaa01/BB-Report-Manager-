@@ -1,7 +1,7 @@
 {
  "charts": [],
- "content": "[{\"id\": \"hdr_main\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>BB Academy Report Dashboard</b></span>\", \"col\": 12}}, {\"id\": \"sc_open\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Open Report Dashboard\", \"col\": 3}}, {\"id\": \"sp_0\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr_manager\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Manager Charts</b></span>\", \"col\": 12}}, {\"id\": \"sc_student_count\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Actual Students Count\", \"col\": 3}}, {\"id\": \"sc_fees_pending\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fees Pending After 15th\", \"col\": 3}}, {\"id\": \"sc_parent_complaint\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Parents Complaint\", \"col\": 3}}, {\"id\": \"sc_discontinued\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Discontinued Students\", \"col\": 3}}, {\"id\": \"sc_kpi_points\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"KPI Points - Posting Staff\", \"col\": 3}}, {\"id\": \"sc_staff_count\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Staff's Count\", \"col\": 3}}, {\"id\": \"sc_work_mistakes\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Work List Mistakes\", \"col\": 3}}, {\"id\": \"sc_critical_problems\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Critical Problems\", \"col\": 3}}, {\"id\": \"sc_single_sheet_problems\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Single Sheet Problems\", \"col\": 3}}, {\"id\": \"sp_manager\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr_admin\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Admin Charts</b></span>\", \"col\": 12}}, {\"id\": \"sc_admin_enquiry\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Admin: Enquiry & Joiners Count\", \"col\": 3}}, {\"id\": \"sc_admin_total\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Admin: Total Students Count\", \"col\": 3}}, {\"id\": \"sc_admin_actual\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Admin: Actual Students Count\", \"col\": 3}}, {\"id\": \"sc_admin_discontinued\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Admin: Discontinued Students\", \"col\": 3}}, {\"id\": \"sp_admin\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr_asst_manager\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Asst. Manager Target Chart</b></span>\", \"col\": 12}}, {\"id\": \"sc_am_weekly\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Asst. Manager: Weekly Report\", \"col\": 3}}, {\"id\": \"sc_am_monthly\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Asst. Manager: Monthly Report\", \"col\": 3}}, {\"id\": \"sc_am_ten_plus\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Asst. Manager: 10+ Mistake\", \"col\": 3}}, {\"id\": \"sp_asst_manager\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr_tl\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>TL Target Chart</b></span>\", \"col\": 12}}, {\"id\": \"sc_tl_weekly\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TL: Weekly Report\", \"col\": 3}}, {\"id\": \"sc_tl_monthly\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TL: Monthly Report\", \"col\": 3}}, {\"id\": \"sc_tl_ten_plus\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TL: 10+ Mistake\", \"col\": 3}}, {\"id\": \"sc_tl_discontinued\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TL: Discontinue Students\", \"col\": 3}}, {\"id\": \"sp_tl\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"card_settings\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
- "creation": "2026-11-25 20:00:00.000000",
+ "content": "[{\"id\": \"hdr_main\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>BB Academy Report Dashboard</b></span>\", \"col\": 12}}, {\"id\": \"sc_open\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Open Report Dashboard\", \"col\": 3}}, {\"id\": \"sp_0\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr_manager\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Manager Charts</b></span>\", \"col\": 12}}, {\"id\": \"sc_student_count\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Actual Students Count\", \"col\": 3}}, {\"id\": \"sc_fees_pending\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fees Pending After 15th\", \"col\": 3}}, {\"id\": \"sc_parent_complaint\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Parents Complaint\", \"col\": 3}}, {\"id\": \"sc_discontinued\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Discontinued Students\", \"col\": 3}}, {\"id\": \"sc_kpi_points\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"KPI Points - Posting Staff\", \"col\": 3}}, {\"id\": \"sc_staff_count\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Staff's Count\", \"col\": 3}}, {\"id\": \"sc_work_mistakes\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Work List Mistakes\", \"col\": 3}}, {\"id\": \"sc_critical_problems\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Critical Problems\", \"col\": 3}}, {\"id\": \"sc_single_sheet_problems\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Single Sheet Problems\", \"col\": 3}}, {\"id\": \"sp_manager\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr_admin\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Admin Charts</b></span>\", \"col\": 12}}, {\"id\": \"sc_admin_enquiry\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Admin: Enquiry & Joiners Count\", \"col\": 3}}, {\"id\": \"sc_admin_total\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Admin: Total Students Count\", \"col\": 3}}, {\"id\": \"sc_admin_actual\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Admin: Actual Students Count\", \"col\": 3}}, {\"id\": \"sc_admin_discontinued\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Admin: Discontinued Students\", \"col\": 3}}, {\"id\": \"sc_admin_rejoined\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Admin: Re-Join Students\", \"col\": 3}}, {\"id\": \"sp_admin\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr_asst_manager\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Asst. Manager Target Chart</b></span>\", \"col\": 12}}, {\"id\": \"sc_am_weekly\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Asst. Manager: Weekly Report\", \"col\": 3}}, {\"id\": \"sc_am_monthly\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Asst. Manager: Monthly Report\", \"col\": 3}}, {\"id\": \"sc_am_ten_plus\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Asst. Manager: 10+ Mistake\", \"col\": 3}}, {\"id\": \"sp_asst_manager\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr_tl\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>TL Target Chart</b></span>\", \"col\": 12}}, {\"id\": \"sc_tl_weekly\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TL: Weekly Report\", \"col\": 3}}, {\"id\": \"sc_tl_monthly\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TL: Monthly Report\", \"col\": 3}}, {\"id\": \"sc_tl_std_batch\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TL: STD - Batch Monthly Report\", \"col\": 3}}, {\"id\": \"sc_tl_ten_plus\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TL: 10+ Mistake\", \"col\": 3}}, {\"id\": \"sc_tl_discontinued\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TL: Discontinue Students\", \"col\": 3}}, {\"id\": \"sc_tl_promotions\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TL: Promote & Demote\", \"col\": 3}}, {\"id\": \"sp_tl\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr_tl_calls\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>TL Call Works</b></span>\", \"col\": 12}}, {\"id\": \"sc_tl_meeting_not_done\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TL: Parent Meeting Not Done\", \"col\": 3}}, {\"id\": \"sp_tl_calls\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr_hr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>HR Target Chart</b></span>\", \"col\": 12}}, {\"id\": \"sc_hr_weekly\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"HR: Weekly Report\", \"col\": 3}}, {\"id\": \"sc_hr_monthly\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"HR: Monthly Report\", \"col\": 3}}, {\"id\": \"sc_hr_discontinued\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"HR: Discontinue Staff\", \"col\": 3}}, {\"id\": \"sp_hr\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"card_settings\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
+ "creation": "2026-11-25 20:00:00",
  "custom_blocks": [],
  "docstatus": 0,
  "doctype": "Workspace",
@@ -32,7 +32,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-11-25 20:00:00.000000",
+ "modified": "2026-12-22 12:07:32.701160",
  "modified_by": "Administrator",
  "module": "Bb Report Manager",
  "name": "BB Reports",
@@ -52,151 +52,200 @@
  "sequence_id": 0.4,
  "shortcuts": [
   {
-   "type": "URL",
-   "label": "Open Report Dashboard",
-   "url": "/bb-reports",
    "color": "Grey",
-   "doc_view": ""
+   "doc_view": "",
+   "label": "Open Report Dashboard",
+   "type": "URL",
+   "url": "/bb-reports"
   },
   {
-   "type": "URL",
+   "color": "Blue",
+   "doc_view": "",
    "label": "Actual Students Count",
-   "url": "/bb-reports/student-count",
-   "color": "Blue",
-   "doc_view": ""
+   "type": "URL",
+   "url": "/bb-reports/student-count"
   },
   {
-   "type": "URL",
+   "color": "Blue",
+   "doc_view": "",
    "label": "Fees Pending After 15th",
-   "url": "/bb-reports/fees-pending",
-   "color": "Blue",
-   "doc_view": ""
+   "type": "URL",
+   "url": "/bb-reports/fees-pending"
   },
   {
-   "type": "URL",
+   "color": "Blue",
+   "doc_view": "",
    "label": "Parents Complaint",
-   "url": "/bb-reports/parents-complaint",
-   "color": "Blue",
-   "doc_view": ""
+   "type": "URL",
+   "url": "/bb-reports/parents-complaint"
   },
   {
-   "type": "URL",
+   "color": "Blue",
+   "doc_view": "",
    "label": "Discontinued Students",
-   "url": "/bb-reports/discontinued",
-   "color": "Blue",
-   "doc_view": ""
+   "type": "URL",
+   "url": "/bb-reports/discontinued"
   },
   {
-   "type": "URL",
+   "color": "Blue",
+   "doc_view": "",
    "label": "KPI Points - Posting Staff",
-   "url": "/bb-reports/kpi-points",
-   "color": "Blue",
-   "doc_view": ""
+   "type": "URL",
+   "url": "/bb-reports/kpi-points"
   },
   {
-   "type": "URL",
+   "color": "Blue",
+   "doc_view": "",
    "label": "Staff's Count",
-   "url": "/bb-reports/staff-count",
-   "color": "Blue",
-   "doc_view": ""
+   "type": "URL",
+   "url": "/bb-reports/staff-count"
   },
   {
-   "type": "URL",
+   "color": "Blue",
+   "doc_view": "",
    "label": "Work List Mistakes",
-   "url": "/bb-reports/work-mistakes",
-   "color": "Blue",
-   "doc_view": ""
+   "type": "URL",
+   "url": "/bb-reports/work-mistakes"
   },
   {
-   "type": "URL",
+   "color": "Blue",
+   "doc_view": "",
    "label": "Critical Problems",
-   "url": "/bb-reports/critical-problems",
-   "color": "Blue",
-   "doc_view": ""
+   "type": "URL",
+   "url": "/bb-reports/critical-problems"
   },
   {
-   "type": "URL",
+   "color": "Blue",
+   "doc_view": "",
    "label": "Single Sheet Problems",
-   "url": "/bb-reports/single-sheet-problems",
-   "color": "Blue",
-   "doc_view": ""
+   "type": "URL",
+   "url": "/bb-reports/single-sheet-problems"
   },
   {
-   "type": "URL",
+   "color": "Green",
+   "doc_view": "",
    "label": "Admin: Enquiry & Joiners Count",
-   "url": "/bb-reports/admin/enquiry-joiners",
-   "color": "Green",
-   "doc_view": ""
+   "type": "URL",
+   "url": "/bb-reports/admin/enquiry-joiners"
   },
   {
-   "type": "URL",
+   "color": "Green",
+   "doc_view": "",
    "label": "Admin: Total Students Count",
-   "url": "/bb-reports/admin/total-students",
-   "color": "Green",
-   "doc_view": ""
+   "type": "URL",
+   "url": "/bb-reports/admin/total-students"
   },
   {
-   "type": "URL",
+   "color": "Green",
+   "doc_view": "",
    "label": "Admin: Actual Students Count",
-   "url": "/bb-reports/admin/actual-students",
-   "color": "Green",
-   "doc_view": ""
+   "type": "URL",
+   "url": "/bb-reports/admin/actual-students"
   },
   {
-   "type": "URL",
+   "color": "Green",
+   "doc_view": "",
    "label": "Admin: Discontinued Students",
-   "url": "/bb-reports/admin/discontinued",
+   "type": "URL",
+   "url": "/bb-reports/admin/discontinued"
+  },
+  {
    "color": "Green",
-   "doc_view": ""
+   "doc_view": "",
+   "label": "Admin: Re-Join Students",
+   "type": "URL",
+   "url": "/bb-reports/admin/rejoined-students"
   },
   {
-   "type": "URL",
+   "color": "Orange",
+   "doc_view": "",
    "label": "Asst. Manager: Weekly Report",
-   "url": "/bb-reports/asst-manager/weekly",
-   "color": "Orange",
-   "doc_view": ""
+   "type": "URL",
+   "url": "/bb-reports/asst-manager/weekly"
   },
   {
-   "type": "URL",
+   "color": "Orange",
+   "doc_view": "",
    "label": "Asst. Manager: Monthly Report",
-   "url": "/bb-reports/asst-manager/monthly",
-   "color": "Orange",
-   "doc_view": ""
+   "type": "URL",
+   "url": "/bb-reports/asst-manager/monthly"
   },
   {
-   "type": "URL",
+   "color": "Orange",
+   "doc_view": "",
    "label": "Asst. Manager: 10+ Mistake",
-   "url": "/bb-reports/asst-manager/ten-plus",
-   "color": "Orange",
-   "doc_view": ""
+   "type": "URL",
+   "url": "/bb-reports/asst-manager/ten-plus"
   },
   {
-   "type": "URL",
+   "color": "Purple",
+   "doc_view": "",
    "label": "TL: Weekly Report",
-   "url": "/bb-reports/tl/weekly?gender=Girls",
-   "color": "Purple",
-   "doc_view": ""
+   "type": "URL",
+   "url": "/bb-reports/tl/weekly?gender=Girls"
   },
   {
-   "type": "URL",
+   "color": "Purple",
+   "doc_view": "",
    "label": "TL: Monthly Report",
-   "url": "/bb-reports/tl/monthly?gender=Girls",
-   "color": "Purple",
-   "doc_view": ""
+   "type": "URL",
+   "url": "/bb-reports/tl/monthly?gender=Girls"
   },
   {
+   "color": "Purple",
+   "doc_view": "",
+   "label": "TL: STD - Batch Monthly Report",
    "type": "URL",
+   "url": "/bb-reports/tl/std-batch?gender=Girls"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
    "label": "TL: 10+ Mistake",
-   "url": "/bb-reports/tl/ten-plus?gender=Girls",
-   "color": "Purple",
-   "doc_view": ""
+   "type": "URL",
+   "url": "/bb-reports/tl/ten-plus?gender=Girls"
   },
   {
-   "type": "URL",
-   "label": "TL: Discontinue Students",
-   "url": "/bb-reports/tl/discontinued?gender=Girls",
    "color": "Purple",
-   "doc_view": ""
+   "doc_view": "",
+   "label": "TL: Discontinue Students",
+   "type": "URL",
+   "url": "/bb-reports/tl/discontinued?gender=Girls"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "label": "TL: Promote & Demote",
+   "type": "URL",
+   "url": "/bb-reports/tl/promote-demote?gender=Girls"
+  },
+  {
+   "color": "Red",
+   "doc_view": "",
+   "label": "TL: Parent Meeting Not Done",
+   "type": "URL",
+   "url": "/bb-reports/tl/parent-meeting-not-done?gender=Girls"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "HR: Weekly Report",
+   "type": "URL",
+   "url": "/bb-reports/hr/weekly"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "HR: Monthly Report",
+   "type": "URL",
+   "url": "/bb-reports/hr/monthly"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "HR: Discontinue Staff",
+   "type": "URL",
+   "url": "/bb-reports/hr/discontinued"
   }
  ],
  "title": "BB Reports"

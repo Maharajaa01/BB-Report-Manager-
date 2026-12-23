@@ -67,6 +67,9 @@ export function useFilters() {
 	/** Filters sent to the API: staff reports ignore Standard / Batch / Gender. */
 	function apiFilters(report: ReportDef): Partial<Filters> {
 		const f: Partial<Filters> = { ...filters.value }
+		if (report.yearless) delete f.academic_year
+		if (report.monthless) delete f.month
+		if (report.batchless) delete f.batch
 		if (!report.student) {
 			delete f.standard
 			delete f.batch
@@ -77,9 +80,16 @@ export function useFilters() {
 
 	function summary(report: ReportDef): string {
 		const f = filters.value
-		const parts = [`Academic Year ${f.academic_year}`, f.month || "All months"]
+		const parts: string[] = []
+		if (!report.yearless) parts.push(`Academic Year ${f.academic_year}`)
+		if (!report.monthless) parts.push(f.month || "All months")
 		if (report.student) {
-			parts.push(f.standard || "All standards", f.batch ? `Batch ${f.batch}` : "All batches", f.gender || "Boys & Girls")
+			const list = (v: string) => v.split(",").join(", ")
+			parts.push(
+				f.standard ? list(f.standard) : "All standards",
+				...(report.batchless ? [] : [f.batch ? `Batch ${list(f.batch)}` : "All batches"]),
+				f.gender || "Boys & Girls",
+			)
 		}
 		return parts.join(" · ")
 	}

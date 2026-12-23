@@ -29,6 +29,7 @@ from frappe.utils import flt, getdate, today
 
 from bb_report_manager.api.common import MONTH_NAMES, check_access, get_month_columns, parse_filters, serialize_columns
 from bb_report_manager.api.tuition import (
+	_as_list,
 	_enrolled_on,
 	_get_academic_year,
 	_get_enrolment_periods,
@@ -267,6 +268,8 @@ class FeesPending:
 			return None
 		month = next(m for m in self.months if m["key"] == monthly[-1]["key"])
 		batches = frappe.get_all("Batch", filters={"is_active": 1}, order_by="display_order asc", pluck="name")
+		if self.filters.batch:
+			batches = [b for b in batches if b in _as_list(self.filters.batch)]
 		pending = [s for s, _r in self.pending(month)]
 		standards = list(dict.fromkeys(r["standard"] for r in self.rows))
 		rows = []

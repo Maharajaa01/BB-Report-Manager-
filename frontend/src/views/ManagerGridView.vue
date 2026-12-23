@@ -50,6 +50,7 @@ const KIND: Record<string, string> = {
 	kpi_points: "kpi",
 	staff_count: "staff",
 	work_mistakes: "worklist",
+	hr_discontinued: "left",
 }
 const kind = computed(() => KIND[props.report.key] ?? "")
 const linkBase = computed(() => (props.report.student ? options.data?.tuition_site_url ?? "" : ""))
@@ -124,6 +125,10 @@ defineExpose({ refresh: load, exportCsv })
 				not withdrawn). <b>Lower is better</b>; 0 is a clean month. Each row adds up the staff holding that posting role,
 				matched on their designation; a blank cell means nobody held the role that month. Past months turn Final once
 				rankings are saved.
+			</template>
+			<template v-else-if="report.key === 'hr_discontinued'">
+				Staff relieved during the month (Employee relieving date), under their department. TOTAL = staff relieved across the
+				months.
 			</template>
 			<template v-else-if="report.key === 'staff_count'">
 				Staff employed on any day of the month (joined by its end, not relieved before it started). Each person counts once:

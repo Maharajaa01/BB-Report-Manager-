@@ -6,7 +6,7 @@ import AdminInsights from "@/components/AdminInsights.vue"
 import TargetGrid from "@/components/TargetGrid.vue"
 import TargetInsights from "@/components/TargetInsights.vue"
 import { REPORTS, reportByPath, routeName } from "@/lib/reports"
-import { gridCsv, lastPlaces } from "@/lib/targets"
+import { gridCsv, lastPlaces, peaks } from "@/lib/targets"
 
 const people = [
 	{ id: "S1", name: "R.SANA", detail: "10th - III", count: 4 },
@@ -146,5 +146,42 @@ describe("admin detail", () => {
 		await w.findAll(".bbr-bars li.clickable")[0].trigger("click")
 		// leavers by standard cover every month so far: 6TH 3, 7TH 3 -> first row opens the whole period
 		expect(w.emitted("open")?.[0][0]).toMatchObject({ kind: "discontinued", month: null })
+	})
+})
+
+describe("STD - Batch sheet: highest mistakes in red", () => {
+	const cell = (total: number) => ({ total, people: total ? [{ ...people[0], count: total }] : [] })
+	const row = (key: string, idx: number, d: number, l: number, students: number) => ({
+		key, label: key, idx, cells: { discipline: cell(d), leave: cell(l) }, total: d + l, students,
+	})
+	const table = {
+		key: "2026-12", label: "December 2026",
+		rows: [row("10th - I", 1, 0, 40, 7), row("12th Sci - I", 2, 4, 25, 9), row("8th - II", 3, 4, 7, 5), row("6th - I", 4, 0, 0, 0)],
+		totals: { discipline: 8, leave: 72 }, total: 80, students: 21,
+	}
+	const data = {
+		report: "tl_std_batch", row_head: "STD - Batch", row_totals: true,
+		categories: [{ key: "discipline", label: "Discipline" }, { key: "leave", label: "Attendance (Leave)" }],
+		tables: [table],
+	} as unknown as TargetGridReport
+
+	it("finds each column's highest count", () => {
+		expect(peaks(data, table)).toEqual({ total: 40, discipline: 4, leave: 40 })
+	})
+
+	it("marks the highest cells, ties included, and never an empty column", () => {
+		const w = mount(TargetGrid, { props: { data, table } })
+		const rows = w.findAll("tbody tr")
+		const marked = (i: number) => rows[i].findAll("td").map((td) => td.classes().includes("peak"))
+		// S.No, STD - Batch, Discipline, Leave, Total, Students
+		expect(marked(0)).toEqual([false, false, false, true, true, false])
+		expect(marked(1)).toEqual([false, false, true, false, false, false])
+		expect(marked(2)).toEqual([false, false, true, false, false, false])
+		expect(marked(3).some(Boolean)).toBe(false)
+	})
+
+	it("leaves the other sheets unmarked", () => {
+		const w = mount(TargetGrid, { props: { data: { ...data, row_totals: undefined }, table } })
+		expect(w.findAll(".peak")).toHaveLength(0)
 	})
 })

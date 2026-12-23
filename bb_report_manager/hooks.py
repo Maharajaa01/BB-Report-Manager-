@@ -252,3 +252,6 @@ website_route_rules = [
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+# PWA: serves the service worker at /bb-reports-sw.js (see bb_report_manager/pwa)
+page_renderer = ["bb_report_manager.pwa.ServiceWorkerPage"]

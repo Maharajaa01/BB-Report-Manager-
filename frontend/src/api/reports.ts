@@ -3,6 +3,10 @@ import type { AdminDetailQuery, ManagerQuery, DetailQuery, DetailResult, FeeDeta
 
 export const getFilterOptions = () => call<FilterOptions>("get_filter_options")
 
+/** Same-origin URL of a student's photo thumbnail (proxied from the tuition site). */
+export const studentPhotoUrl = (student: string, version: string) =>
+	`/api/method/bb_report_manager.api.dashboard.get_student_photo?${new URLSearchParams({ student, v: version })}`
+
 export const getReport = <T>(report: string, filters: Partial<Filters>, signal?: AbortSignal) =>
 	call<T>("get_report", { report, filters }, signal)
 

@@ -9,7 +9,15 @@ import { computed } from "vue"
 import type { AdminDetailQuery, AdminEnquiryReport, AdminEnquirySection, EJ, MonthColumn } from "@/api/types"
 import { num } from "@/lib/format"
 
-const props = defineProps<{ data: AdminEnquiryReport; section: AdminEnquirySection; batch: string }>()
+const props = defineProps<{
+	data: AdminEnquiryReport
+	section: AdminEnquirySection
+	batch: string
+	/** Show one figure only (separate Total Enquiry / Total Joiners sheets). */
+	only?: "e" | "j"
+	/** Overrides the register title (the separate sheets have their own). */
+	title?: string
+}>()
 const emit = defineEmits<{ open: [q: AdminDetailQuery] }>()
 
 const FRAME = { junior: "#00a651", senior_boys: "#2e3192", senior_girls: "#ec008c" }
@@ -32,6 +40,8 @@ function open(cell: EJ | null, which: "e" | "j", label: string, month: string | 
 }
 const cls = (cell: EJ | null, which: "e" | "j") => ["num", { zero: cell?.[which] === 0, clickable: !!cell?.[which] }]
 const val = (cell: EJ | null, which: "e" | "j") => (cell ? num(cell[which]) : "")
+const shown = computed<("e" | "j")[]>(() => (props.only ? [props.only] : ["e", "j"]))
+const span = computed(() => shown.value.length)
 </script>
 
 <template>
@@ -40,26 +50,26 @@ const val = (cell: EJ | null, which: "e" | "j") => (cell ? num(cell[which]) : ""
 			<div class="bbr-enq-badge">{{ BADGE[section.key] }}</div>
 			<div class="bbr-enq-titles">
 				<p class="bbr-enq-company">{{ data.subtitle }}</p>
-				<h1 class="bbr-enq-title">{{ data.title }}</h1>
+				<h1 class="bbr-enq-title">{{ title || data.title }}</h1>
 				<p class="bbr-enq-std">{{ STD_LABEL[section.key] }}</p>
 			</div>
 			<div class="bbr-enq-box">
 				<div class="bbr-enq-year">{{ data.academic_year_label }}</div>
-				<div>Batch : {{ batch || "All" }}</div>
-				<div class="bbr-enq-legend"><i></i>E - ENQUIRY</div>
-				<div class="bbr-enq-legend"><i></i>J - JOINED</div>
+				<div>Batch : {{ batch ? batch.split(",").join(", ") : "All" }}</div>
+				<div v-if="only !== 'j'" class="bbr-enq-legend"><i></i>E - ENQUIRY</div>
+				<div v-if="only !== 'e'" class="bbr-enq-legend"><i></i>J - JOINED</div>
 			</div>
 		</header>
 		<div class="bbr-sheet-scroll">
 			<table class="bbr-enq-table">
 				<thead>
 					<tr>
-						<th rowspan="2" class="col-sno">S.No</th>
-						<th rowspan="2" class="col-std">STD</th>
-						<th v-for="c in data.columns" :key="c.key" colspan="2" :title="monthName(c)">{{ c.label }}</th>
-						<th colspan="2" class="col-total">TOTAL</th>
+						<th :rowspan="only ? 1 : 2" class="col-sno">S.No</th>
+						<th :rowspan="only ? 1 : 2" class="col-std">STD</th>
+						<th v-for="c in data.columns" :key="c.key" :colspan="span" :title="monthName(c)">{{ c.label }}</th>
+						<th :colspan="span" class="col-total">TOTAL</th>
 					</tr>
-					<tr class="bbr-enq-ej">
+					<tr v-if="!only" class="bbr-enq-ej">
 						<template v-for="c in data.columns" :key="c.key"><th>E</th><th>J</th></template>
 						<th class="col-total">E</th><th class="col-total">J</th>
 					</tr>
@@ -69,15 +79,24 @@ const val = (cell: EJ | null, which: "e" | "j") => (cell ? num(cell[which]) : ""
 						<td class="col-sno">{{ row.idx }}.</td>
 						<td class="col-std">{{ row.label }}</td>
 						<template v-for="c in data.columns" :key="c.key">
-							<td :class="cls(row.values[c.key], 'e')" @click="open(row.values[c.key], 'e', row.label, c.key, row.key)">
-								{{ val(row.values[c.key], "e") }}
-							</td>
-							<td class="j" :class="cls(row.values[c.key], 'j')" @click="open(row.values[c.key], 'j', row.label, c.key, row.key)">
-								{{ val(row.values[c.key], "j") }}
+							<td
+								v-for="w in shown"
+								:key="w"
+								:class="[cls(row.values[c.key], w), { j: w === 'j' && !only }]"
+								@click="open(row.values[c.key], w, row.label, c.key, row.key)"
+							>
+								{{ val(row.values[c.key], w) }}
 							</td>
 						</template>
-						<td class="col-total" :class="cls(row.total, 'e')" @click="open(row.total, 'e', row.label, null, row.key)">{{ num(row.total.e) }}</td>
-						<td class="col-total j" :class="cls(row.total, 'j')" @click="open(row.total, 'j', row.label, null, row.key)">{{ num(row.total.j) }}</td>
+						<td
+							v-for="w in shown"
+							:key="w"
+							class="col-total"
+							:class="[cls(row.total, w), { j: w === 'j' && !only }]"
+							@click="open(row.total, w, row.label, null, row.key)"
+						>
+							{{ num(row.total[w]) }}
+						</td>
 					</tr>
 				</tbody>
 				<tfoot>
@@ -85,18 +104,23 @@ const val = (cell: EJ | null, which: "e" | "j") => (cell ? num(cell[which]) : ""
 						<td class="col-sno"></td>
 						<td class="col-std">TOTAL</td>
 						<template v-for="c in data.columns" :key="c.key">
-							<td :class="cls(section.totals.values[c.key], 'e')" @click="open(section.totals.values[c.key], 'e', section.label, c.key, null)">
-								{{ val(section.totals.values[c.key], "e") }}
-							</td>
-							<td class="j" :class="cls(section.totals.values[c.key], 'j')" @click="open(section.totals.values[c.key], 'j', section.label, c.key, null)">
-								{{ val(section.totals.values[c.key], "j") }}
+							<td
+								v-for="w in shown"
+								:key="w"
+								:class="[cls(section.totals.values[c.key], w), { j: w === 'j' && !only }]"
+								@click="open(section.totals.values[c.key], w, section.label, c.key, null)"
+							>
+								{{ val(section.totals.values[c.key], w) }}
 							</td>
 						</template>
-						<td class="col-total" :class="cls(section.totals.total, 'e')" @click="open(section.totals.total, 'e', section.label, null, null)">
-							{{ num(section.totals.total.e) }}
-						</td>
-						<td class="col-total j" :class="cls(section.totals.total, 'j')" @click="open(section.totals.total, 'j', section.label, null, null)">
-							{{ num(section.totals.total.j) }}
+						<td
+							v-for="w in shown"
+							:key="w"
+							class="col-total"
+							:class="[cls(section.totals.total, w), { j: w === 'j' && !only }]"
+							@click="open(section.totals.total, w, section.label, null, null)"
+						>
+							{{ num(section.totals.total[w]) }}
 						</td>
 					</tr>
 				</tfoot>

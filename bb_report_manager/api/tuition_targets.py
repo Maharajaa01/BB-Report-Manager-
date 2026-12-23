@@ -4,6 +4,7 @@ The "TL - TARGET 6th TO 12th STD" register, one sheet per report:
 
 	tl_weekly        Last 2 Place (with Total Mistake) - Weekly Report, 4 weeks of the month
 	tl_monthly       Last 2 Place (with Total Mistake) - Monthly Report
+	tl_std_batch     The monthly sheet with one row per STD - Batch
 	tl_ten_plus      10+ Mistake - Monthly Report
 	tl_discontinued  Discontinue Students, STD x month
 
@@ -204,6 +205,7 @@ class Context:
 				"id": sid,
 				"name": (names.get(sid) or sid).strip(),
 				"detail": f"{std} - {batch}" if batch else std,
+				"batch": batch,
 			}
 		return out
 
@@ -284,6 +286,92 @@ def get_tl_monthly(filters=None):
 		"future": month["start"] > ctx.today, **grid.build(ctx.rows, people)}
 	return {
 		**_grid_response(ctx, "tl_monthly", "Last 2 Place (with Total Mistake) - Monthly Report", label, [table]),
+		"insights": insights,
+	}
+
+
+NO_BATCH = "__none__"
+
+
+def _std_batch_rows(ctx, events, people):
+	"""(standard, batch) rows: every pair with a mistake in the month or a student
+	enrolled in it now, in register order (STD, then the batch's display order).
+	get_tl_std_batch then ranks them by total mistakes."""
+	pairs = set()
+	for e in events:
+		# Attendance rows often carry no batch: use the student's batch that year.
+		e.row_batch = e.batch or people[e.student]["batch"] or NO_BATCH
+		pairs.add((e.standard, e.row_batch))
+
+	values = {"standards": [s.name for s in ctx.standards], "genders": ctx.genders}
+	batch_cond = ""
+	if ctx.filters.batch:
+		values["batches"] = _as_list(ctx.filters.batch)
+		batch_cond = "and s.current_batch in %(batches)s"
+	enrolled = frappe.db.sql(
+		f"""
+		select s.name, s.standard, s.current_batch
+		from `tabStudent` s
+		where s.admission_date is not null
+			and s.status not in ('Discontinued', 'Suspended')
+			and ifnull(s.current_batch, '') != ''
+			and s.standard in %(standards)s
+			and s.gender in %(genders)s
+			{batch_cond}
+		""",
+		values,
+		as_dict=True,
+	) if ctx.standards else []
+	strength = Counter((s.standard, s.current_batch) for s in enrolled)
+	pairs.update(strength)
+
+	std_order = {s.name: i for i, s in enumerate(ctx.standards)}
+	batch_order = {
+		b: i for i, b in enumerate(frappe.get_all("Batch", order_by="display_order asc, name asc", pluck="name"))
+	}
+	rows = []
+	for std, batch in sorted(
+		pairs, key=lambda p: (std_order.get(p[0], 99), p[1] == NO_BATCH, batch_order.get(p[1], 999), p[1])
+	):
+		label = ctx.std_label.get(std, std)
+		rows.append({
+			"key": f"{std}|{batch}",
+			"label": f"{label} - {batch}" if batch != NO_BATCH else f"{label} - No batch",
+			"strength": strength.get((std, batch), 0),
+		})
+	return rows
+
+
+@frappe.whitelist()
+def get_tl_std_batch(filters=None):
+	"""The Monthly Report, one row per STD - Batch, the batch with the most mistakes
+	on top: each row also carries its total and how many students made a mistake."""
+	ctx = Context(filters)
+	month, events, people, insights = _load(ctx)
+	rows = _std_batch_rows(ctx, events, people)
+	grid = Grid(CATEGORIES)
+	students = {}
+	for e in events:
+		key = f"{e.standard}|{e.row_batch}"
+		grid.add(key, e.category, e.student)
+		students.setdefault(key, set()).add(e.student)
+	built = grid.build(rows, people)
+	for r in built["rows"]:
+		r["total"] = sum(c["total"] for c in r["cells"].values())
+		r["students"] = len(students.get(r["key"], ()))
+	# Most mistakes first; ties (and the clean batches at the bottom) stay in register order.
+	built["rows"].sort(key=lambda r: -r["total"])
+	for idx, r in enumerate(built["rows"], 1):
+		r["idx"] = idx
+	built["total"] = sum(built["totals"].values())
+	built["students"] = len({e.student for e in events})
+	label = f"{month['month']} {month['year']}"
+	table = {"key": month["key"], "label": label, "start": str(month["start"]), "end": str(month["end"]),
+		"future": month["start"] > ctx.today, **built}
+	return {
+		**_grid_response(ctx, "tl_std_batch", "Standard Batch Wise - Monthly Report", label, [table]),
+		"row_head": "STD - Batch",
+		"row_totals": True,
 		"insights": insights,
 	}
 

@@ -5,7 +5,7 @@ import { computed } from "vue"
 import type { EnquirySummary } from "@/api/types"
 import { num } from "@/lib/format"
 
-const props = defineProps<{ summary: EnquirySummary }>()
+const props = defineProps<{ summary: EnquirySummary; only?: "e" | "j" }>()
 
 const maxOf = (rows: { count: number }[]) => Math.max(1, ...rows.map((r) => r.count))
 const statusMax = computed(() => maxOf(props.summary.by_status))
@@ -15,29 +15,29 @@ const pct = (n: number) => (props.summary.enquiries ? Math.round((100 * n) / pro
 
 <template>
 	<section class="bbr-tiles" aria-label="Enquiry summary">
-		<div class="bbr-tile static">
+		<div v-if="only !== 'j'" class="bbr-tile static">
 			<span class="bbr-tile-label">Enquiries</span>
 			<span class="bbr-tile-value">{{ num(summary.enquiries) }}</span>
 			<span class="bbr-tile-sub">{{ summary.period }}</span>
 		</div>
-		<div class="bbr-tile static">
+		<div v-if="only !== 'e'" class="bbr-tile static">
 			<span class="bbr-tile-label">Joined</span>
 			<span class="bbr-tile-value">{{ num(summary.joined) }}</span>
-			<span class="bbr-tile-sub">students admitted in the same months</span>
+			<span class="bbr-tile-sub">{{ only ? summary.period : "students admitted in the same months" }}</span>
 		</div>
-		<div class="bbr-tile static">
+		<div v-if="!only" class="bbr-tile static">
 			<span class="bbr-tile-label">Joined per 100 enquiries</span>
 			<span class="bbr-tile-value">{{ summary.conversion === null ? "–" : `${summary.conversion}%` }}</span>
 			<span class="bbr-tile-sub">joined ÷ enquiries (not every joiner came through an enquiry)</span>
 		</div>
-		<div class="bbr-tile static" :class="{ warn: summary.no_group }">
+		<div v-if="only !== 'j'" class="bbr-tile static" :class="{ warn: summary.no_group }">
 			<span class="bbr-tile-label">11th/12th enquiries without a group</span>
 			<span class="bbr-tile-value">{{ num(summary.no_group) }}</span>
 			<span class="bbr-tile-sub">{{ summary.no_group ? "shown as “Group not set” rows" : "every enquiry has a group" }}</span>
 		</div>
 	</section>
 
-	<div class="bbr-grid-2">
+	<div v-if="only !== 'j'" class="bbr-grid-2">
 		<section class="bbr-card">
 			<div class="bbr-card-head"><h2>Enquiries by status</h2></div>
 			<ul class="bbr-bars">

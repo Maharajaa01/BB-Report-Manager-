@@ -72,7 +72,16 @@ function exportCsv() {
 	if (!d) return
 	const cols = d.columns
 	const rows: Cell[][] = [[d.title], [`ACADEMIC YEAR : ${d.academic_year_label}`], [summary(props.report)]]
-	if (enquiry.value) {
+	const only = props.report.only
+	if (enquiry.value && only) {
+		rows[0] = [props.report.title]
+		const head = only === "e" ? "ENQUIRY" : "JOINED"
+		for (const s of enquiry.value.sections) {
+			rows.push([], [s.label], ["S.No", "STD", ...cols.map((c) => `${c.label} ${head}`), `TOTAL ${head}`])
+			for (const r of s.rows) rows.push([r.idx, r.label, ...cols.map((c) => r.values[c.key]?.[only] ?? ""), r.total[only]])
+			rows.push(["", "TOTAL", ...cols.map((c) => s.totals.values[c.key]?.[only] ?? ""), s.totals.total[only]])
+		}
+	} else if (enquiry.value) {
 		for (const s of enquiry.value.sections) {
 			rows.push([], [s.label], ["S.No", "STD", ...cols.flatMap((c) => [`${c.label} E`, `${c.label} J`]), "TOTAL E", "TOTAL J"])
 			for (const r of s.rows) {
@@ -110,12 +119,20 @@ defineExpose({ refresh: load, exportCsv })
 
 		<template v-if="enquiry">
 			<template v-for="s in enquiry.sections" :key="s.key">
-				<EnquirySheet v-if="visible(s.key)" :data="enquiry" :section="s" :batch="filters.batch" @open="detail = $event" />
+				<EnquirySheet
+					v-if="visible(s.key)"
+					:data="enquiry"
+					:section="s"
+					:batch="filters.batch"
+					:only="report.only"
+					:title="report.only ? report.title : undefined"
+					@open="detail = $event"
+				/>
 			</template>
 			<div class="bbr-summary-block">
-				<EnquirySummary :summary="enquiry.summary" />
+				<EnquirySummary :summary="enquiry.summary" :only="report.only" />
 			</div>
-			<EnquiryMonths :data="enquiry" @open="detail = $event" />
+			<EnquiryMonths :data="enquiry" :only="report.only" @open="detail = $event" />
 		</template>
 		<template v-else-if="counts">
 			<template v-for="s in counts.sections" :key="s.key">
@@ -129,7 +146,16 @@ defineExpose({ refresh: load, exportCsv })
 
 		<p class="bbr-footnote">
 			Generated {{ date(data.generated_on) }} · {{ summary(report) }}.<br />
-			<template v-if="enquiry">
+			<template v-if="enquiry && report.only === 'e'">
+				Each number = enquiries entered that month (Student Enquiry Form date). 11th/12th rows follow the subject
+				group on the enquiry; “Group not set” collects enquiries without one. Enquiries have no batch, so the Batch
+				filter does not narrow this sheet.
+			</template>
+			<template v-else-if="enquiry && report.only === 'j'">
+				Each number = students admitted that month, counted from admissions (a student who joined without an
+				enquiry still counts). 11th/12th rows follow the student's subject group.
+			</template>
+			<template v-else-if="enquiry">
 				<b>E</b> = enquiries entered that month (Student Enquiry Form date). <b>J</b> = students admitted that month.
 				Joiners are counted from admissions, so a student who joined without an enquiry still counts. 11th/12th rows
 				follow the subject group on the enquiry or student; “Group not set” collects enquiries without one. The Batch
@@ -147,7 +173,7 @@ defineExpose({ refresh: load, exportCsv })
 				<b>DISCONTINUED</b> = students who left during the month (a student who left and rejoined counts in the month
 				they left). <b>Highest Count</b> = the row's worst month.
 			</template>
-			Months not started yet are blank. Click any number to see the {{ enquiry ? "enquiries or students" : "students" }}.
+			Months not started yet are blank. Click any number to see the {{ report.only === "e" ? "enquiries" : enquiry && !report.only ? "enquiries or students" : "students" }}.
 		</p>
 	</div>
 

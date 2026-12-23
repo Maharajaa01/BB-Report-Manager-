@@ -1,6 +1,7 @@
 <script setup lang="ts">
 /**
- * The Target Chart sheets: Asst. Manager (posting staff) and TL (6th - 12th STD students).
+ * The Target Chart sheets: Asst. Manager (posting staff), TL (6th - 12th STD students)
+ * and HR (all staff, by department).
  * Weekly / Monthly "Last 2 Place" grids and the 10+ Mistake lists.
  */
 import { computed, ref, watch } from "vue"
@@ -26,7 +27,7 @@ const loading = ref(false)
 let controller: AbortController | null = null
 
 const sent = computed(() => apiFilters(props.report))
-const staff = computed(() => props.report.dashboard === "asst_manager")
+const staff = computed(() => props.report.dashboard === "asst_manager" || props.report.dashboard === "hr")
 
 async function load() {
 	controller?.abort()
@@ -112,10 +113,6 @@ defineExpose({ refresh: load, exportCsv })
 			</div>
 			<TenPlusSheet v-else-if="tenPlus" :data="tenPlus" :link="link" />
 
-			<div class="bbr-target-signs">
-				<span>{{ staff ? "HR Sign" : "TL Sign" }}</span>
-				<span>{{ report.key === "am_weekly" || report.key === "tl_weekly" ? "Asst. Manager Sign" : "Manager Sign" }}</span>
-			</div>
 		</section>
 
 		<TargetInsights
@@ -133,6 +130,7 @@ defineExpose({ refresh: load, exportCsv })
 			<template v-if="grid">
 				Each cell shows the <b>last 2 places</b>: the two {{ staff ? "staff" : "students" }} with the most mistakes in that
 				category, with their count, and the cell's <b>Total</b>. Click a cell to see everyone in it.
+				<template v-if="grid.row_totals"> Batches are listed by Total, the most mistakes first; the highest in each column is marked in <b class="bbr-peak-note">red</b>.</template>
 				<template v-if="weekly || report.key === 'am_weekly'"> Weeks are 01–07, 08–14, 15–21 and 22 to the month end.</template>
 				<template v-if="!filters.month && report.key !== 'am_monthly'"> No month picked, so this is the current month.</template>
 			</template>

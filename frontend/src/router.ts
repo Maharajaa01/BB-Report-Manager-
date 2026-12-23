@@ -14,6 +14,8 @@ export const router = createRouter({
 		{ path: "/asst-manager/:report", name: "asst-manager-report", component: ReportView, meta: { dashboard: "asst_manager" } },
 		{ path: "/tl", redirect: { name: "tl-report", params: { report: reportsOf("tl")[0].path }, query: { gender: "Girls" } } },
 		{ path: "/tl/:report", name: "tl-report", component: ReportView, meta: { dashboard: "tl" } },
+		{ path: "/hr", redirect: { name: "hr-report", params: { report: reportsOf("hr")[0].path } } },
+		{ path: "/hr/:report", name: "hr-report", component: ReportView, meta: { dashboard: "hr" } },
 		{ path: "/:report", name: "report", component: ReportView, meta: { dashboard: "manager" } },
 		{ path: "/:pathMatch(.*)*", redirect: "/" },
 	],

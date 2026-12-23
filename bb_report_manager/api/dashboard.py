@@ -9,6 +9,7 @@ The browser only ever calls these methods on the site it is logged in to
 	erp     -- this site
 """
 
+import base64
 import json
 
 import frappe
@@ -40,15 +41,64 @@ REPORTS = {
 		}
 		for key in ("admin_enquiry", "admin_total", "admin_actual", "admin_discontinued")
 	},
+	# Separate Total Enquiry / Total Joiners sheets: the same data as the combined
+	# Enquiry & Joiners register, each showing one figure.
+	**{
+		key: {
+			"source": TUITION,
+			"method": "bb_report_manager.api.tuition_admin.get_admin_enquiry",
+			"detail": "bb_report_manager.api.tuition_admin.get_admin_detail",
+		}
+		for key in ("admin_enquiries", "admin_joiners")
+	},
+	"admin_birthdays": {
+		"source": TUITION,
+		"method": "bb_report_manager.api.tuition_birthdays.get_admin_birthdays",
+	},
+	"admin_not_joined": {
+		"source": TUITION,
+		"method": "bb_report_manager.api.tuition_not_joined.get_admin_not_joined",
+	},
+	"admin_referrals": {
+		"source": TUITION,
+		"method": "bb_report_manager.api.tuition_referrals.get_admin_referrals",
+	},
+	"admin_parent_occupation": {
+		"source": TUITION,
+		"method": "bb_report_manager.api.tuition_occupations.get_admin_parent_occupation",
+	},
+	"admin_worst_class": {
+		"source": TUITION,
+		"method": "bb_report_manager.api.tuition_worst_class.get_admin_worst_class",
+	},
+	"admin_rejoined": {
+		"source": TUITION,
+		"method": "bb_report_manager.api.tuition_rejoined.get_admin_rejoined",
+	},
 	# Asst. Manager Target Chart: posting staff mistakes (this site)
 	**{
 		key: {"source": ERP, "method": f"bb_report_manager.api.erp_targets.get_{key}"}
 		for key in ("am_weekly", "am_monthly", "am_ten_plus")
 	},
+	# HR Target Chart: all staff (this site)
+	**{
+		key: {"source": ERP, "method": f"bb_report_manager.api.erp_hr.get_{key}"}
+		for key in ("hr_weekly", "hr_monthly")
+	},
+	"hr_discontinued": {
+		"source": ERP,
+		"method": "bb_report_manager.api.erp_hr.get_hr_discontinued",
+		"detail": "bb_report_manager.api.erp_hr.get_hr_detail",
+	},
+	# HR recruitment & joining sheets (this site, bb_academy_hrms data)
+	**{
+		key: {"source": ERP, "method": f"bb_report_manager.api.erp_recruitment.get_{key}"}
+		for key in ("hr_job_enquiry", "hr_registration_fees", "hr_staff_joined", "hr_skills")
+	},
 	# TL Target Chart: 6th - 12th STD student mistakes
 	**{
 		key: {"source": TUITION, "method": f"bb_report_manager.api.tuition_targets.get_{key}"}
-		for key in ("tl_weekly", "tl_monthly", "tl_ten_plus")
+		for key in ("tl_weekly", "tl_monthly", "tl_std_batch", "tl_ten_plus")
 	},
 	# Manager Charts 3 - 9 ("Manager wiro" register)
 	**{
@@ -73,6 +123,20 @@ REPORTS = {
 		"source": TUITION,
 		"method": "bb_report_manager.api.tuition_targets.get_tl_discontinued",
 		"detail": "bb_report_manager.api.tuition_targets.get_tl_discontinued_detail",
+	},
+	"tl_promotions": {
+		"source": TUITION,
+		"method": "bb_report_manager.api.tuition_promotions.get_tl_promotions",
+	},
+	# TL Call Works
+	"tl_meeting_not_done": {
+		"source": TUITION,
+		"method": "bb_report_manager.api.tuition_tl_calls.get_tl_meeting_not_done",
+	},
+	# 3+ / 5+ / 10+ Mistakes and Action Not Taken: one dataset, the sheet picks the band.
+	**{
+		key: {"source": TUITION, "method": "bb_report_manager.api.tuition_tl_mistakes.get_tl_mistake_actions"}
+		for key in ("tl_mistakes_3", "tl_mistakes_5", "tl_mistakes_10", "tl_action_not_taken")
 	},
 }
 
@@ -113,6 +177,36 @@ def get_report_detail(report, filters=None, row_key=None, month_key=None, kind=N
 			"section": section,
 			"report": report if spec.get("pass_report") else None,
 		},
+	)
+
+
+PHOTO_CACHE_SECONDS = 7 * 24 * 3600
+
+
+@frappe.whitelist()
+def get_student_photo(student, v=None):
+	"""Serves a student's photo thumbnail from the tuition site, where photos are private.
+
+	`v` is the version token from the birthday report: a changed photo gets a new
+	cache key, so a cached thumbnail is never stale.
+	"""
+	check_access()
+	cache_key = f"bb_report_photo|{student}|{v or ''}"
+	data = frappe.cache.get_value(cache_key)
+	if data is None:
+		data = _call(TUITION, "bb_report_manager.api.tuition_birthdays.get_student_photo", {"student": student}) or ""
+		frappe.cache.set_value(cache_key, data, expires_in_sec=PHOTO_CACHE_SECONDS)
+	if not data:
+		raise frappe.DoesNotExistError(_("No photo"))
+
+	frappe.local.response.update(
+		{
+			"type": "download",
+			"filename": f"{student}.jpg",
+			"filecontent": base64.b64decode(data),
+			"content_type": "image/jpeg",
+			"display_content_as": "inline",
+		}
 	)
 
 

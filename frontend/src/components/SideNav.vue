@@ -12,6 +12,7 @@ const heading = computed(() => DASHBOARDS.find((d) => d.key === props.dashboard)
 	<nav class="bbr-sidebar" aria-label="Reports">
 		<h4>{{ heading }}</h4>
 		<template v-for="(r, i) in reports" :key="r.key">
+			<h5 v-if="r.group && r.group !== reports[i - 1]?.group" class="bbr-nav-group">{{ r.group }}</h5>
 			<RouterLink
 				v-if="r.ready"
 				class="bbr-nav-item"

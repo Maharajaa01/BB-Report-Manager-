@@ -1,17 +1,24 @@
 <script setup lang="ts">
 /**
  * One "Last 2 Place (with Total Mistake)" table of a Target Chart: rows are
- * standards (TL) or weeks / months (Asst. Manager), columns the mistake
+ * standards or STD - Batch (TL) or weeks / months (Asst. Manager), columns the mistake
  * categories. Each cell names the two people with the most mistakes and the
  * cell's total; clicking it opens the full ranking.
  */
+import { computed } from "vue"
+
 import type { TargetCell, TargetGridReport, TargetRow, TargetTable } from "@/api/types"
-import { LAST_PLACES } from "@/lib/targets"
+import { LAST_PLACES, peaks } from "@/lib/targets"
 
 const props = defineProps<{ data: TargetGridReport; table: TargetTable; heading?: string }>()
 const emit = defineEmits<{ open: [title: string, cell: TargetCell] }>()
 
 const blank = (row: TargetRow) => !!(row.future || props.table.future)
+
+// STD - Batch sheet: the highest count in each column (and the highest Total) shows in red.
+const peak = computed(() => (props.data.row_totals ? peaks(props.data, props.table) : null))
+const isPeak = (row: TargetRow, key: string, n: number | undefined) =>
+	!!peak.value && !blank(row) && !!n && n === peak.value[key]
 
 function open(row: TargetRow, label: string, cell: TargetCell) {
 	if (!cell.total) return
@@ -29,6 +36,10 @@ function open(row: TargetRow, label: string, cell: TargetCell) {
 						<th class="col-sno">S.No</th>
 						<th class="col-std">{{ data.row_head }}</th>
 						<th v-for="c in data.categories" :key="c.key">{{ c.label }}</th>
+						<template v-if="data.row_totals">
+							<th class="num">Total</th>
+							<th class="num">Students</th>
+						</template>
 					</tr>
 				</thead>
 				<tbody>
@@ -40,7 +51,11 @@ function open(row: TargetRow, label: string, cell: TargetCell) {
 							<td
 								v-else
 								class="bbr-target-cell"
-								:class="{ zero: !row.cells[c.key].total, clickable: !!row.cells[c.key].total }"
+								:class="{
+									zero: !row.cells[c.key].total,
+									clickable: !!row.cells[c.key].total,
+									peak: isPeak(row, c.key, row.cells[c.key].total),
+								}"
 								:title="row.cells[c.key].total ? 'Click for everyone in this cell' : 'No mistakes'"
 								@click="open(row, c.label, row.cells[c.key])"
 							>
@@ -61,6 +76,10 @@ function open(row: TargetRow, label: string, cell: TargetCell) {
 								<template v-else>0</template>
 							</td>
 						</template>
+						<template v-if="data.row_totals">
+							<td class="num bbr-target-sum" :class="{ zero: !row.total, peak: isPeak(row, 'total', row.total) }">{{ blank(row) ? "" : row.total }}</td>
+							<td class="num bbr-target-sum" :class="{ zero: !row.students }">{{ blank(row) ? "" : row.students }}</td>
+						</template>
 					</tr>
 				</tbody>
 				<tfoot>
@@ -68,6 +87,10 @@ function open(row: TargetRow, label: string, cell: TargetCell) {
 						<td class="col-sno"></td>
 						<td class="col-std">TOTAL</td>
 						<td v-for="c in data.categories" :key="c.key" class="num">{{ table.totals[c.key] }}</td>
+						<template v-if="data.row_totals">
+							<td class="num">{{ table.total }}</td>
+							<td class="num">{{ table.students }}</td>
+						</template>
 					</tr>
 				</tfoot>
 			</table>
