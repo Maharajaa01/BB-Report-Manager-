@@ -214,7 +214,7 @@ def _standards(filters):
 		"Standard",
 		filters=conditions,
 		fields=["name", "academic_order"],
-		order_by="academic_order asc, `group` asc",
+		order_by="academic_order asc, group asc",
 	)
 
 

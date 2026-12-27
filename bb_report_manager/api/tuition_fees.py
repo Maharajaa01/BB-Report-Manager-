@@ -267,7 +267,7 @@ class FeesPending:
 		if not monthly:
 			return None
 		month = next(m for m in self.months if m["key"] == monthly[-1]["key"])
-		batches = frappe.get_all("Batch", filters={"is_active": 1}, order_by="display_order asc", pluck="name")
+		batches = frappe.get_all("Tuition Batch", filters={"is_active": 1}, order_by="display_order asc", pluck="name")
 		if self.filters.batch:
 			batches = [b for b in batches if b in _as_list(self.filters.batch)]
 		pending = [s for s, _r in self.pending(month)]

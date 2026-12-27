@@ -107,7 +107,7 @@ class Context:
 			"Standard",
 			filters=std_filters,
 			fields=["name", "group", "academic_order"],
-			order_by="academic_order asc, `group` asc",
+			order_by="academic_order asc, group asc",
 		)
 		self.rows = [{"key": s.name, "label": _std_label(s)} for s in self.standards]
 		self.std_label = {s.name: _std_label(s) for s in self.standards}
@@ -327,7 +327,7 @@ def _std_batch_rows(ctx, events, people):
 
 	std_order = {s.name: i for i, s in enumerate(ctx.standards)}
 	batch_order = {
-		b: i for i, b in enumerate(frappe.get_all("Batch", order_by="display_order asc, name asc", pluck="name"))
+		b: i for i, b in enumerate(frappe.get_all("Tuition Batch", order_by="display_order asc, name asc", pluck="name"))
 	}
 	rows = []
 	for std, batch in sorted(

@@ -34,7 +34,7 @@ def get_tl_promotions(filters=None):
 	ctx = Context(filters)
 	months = get_month_columns(ctx.year.start_date, ctx.year.end_date, ctx.filters.month)
 	batch_order = {
-		b.name: cint(b.display_order) for b in frappe.get_all("Batch", fields=["name", "display_order"])
+		b.name: cint(b.display_order) for b in frappe.get_all("Tuition Batch", fields=["name", "display_order"])
 	}
 	moves, drafts = _transitions(ctx, months, batch_order) if months and ctx.standards else ([], 0)
 

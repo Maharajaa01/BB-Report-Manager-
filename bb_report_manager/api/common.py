@@ -57,3 +57,10 @@ def get_month_columns(start_date, end_date, month=None):
 
 def serialize_columns(columns):
 	return [{k: v for k, v in c.items() if k not in ("start", "end")} for c in columns]
+
+
+def check_app_permission():
+	"""Shows the BB Reports tile on the apps screen only to people who may view reports."""
+	return frappe.session.user != "Guest" and bool(
+		{REPORT_ROLE, "System Manager", "Administrator"} & set(frappe.get_roles())
+	)

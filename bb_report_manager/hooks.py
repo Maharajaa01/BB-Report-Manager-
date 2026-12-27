@@ -255,3 +255,16 @@ website_route_rules = [
 
 # PWA: serves the service worker at /bb-reports-sw.js (see bb_report_manager/pwa)
 page_renderer = ["bb_report_manager.pwa.ServiceWorkerPage"]
+
+# Tile on the apps screen
+add_to_apps_screen = [
+	{
+		"name": "bb_report_manager",
+		"logo": "/assets/bb_report_manager/reports/icons/icon-192.png",
+		"title": "BB Reports",
+		"route": "/bb-reports",
+		"desk_route": "/desk/bb-reports",
+		"has_permission": "bb_report_manager.api.common.check_app_permission",
+		"sequence_id": 0.6,
+	}
+]

@@ -56,7 +56,7 @@ def get_filter_options():
 			order_by="academic_order asc, name asc",
 		),
 		"batches": frappe.get_all(
-			"Batch", filters={"is_active": 1}, fields=["name"], order_by="display_order asc, name asc"
+			"Tuition Batch", filters={"is_active": 1}, fields=["name"], order_by="display_order asc, name asc"
 		),
 		"genders": GENDERS,
 	}
@@ -102,7 +102,7 @@ def _get_rows(filters, year):
 		"Standard",
 		filters=std_filters,
 		fields=["name", "group", "academic_order"],
-		order_by="academic_order asc, `group` desc",
+		order_by="academic_order asc, group desc",
 	)
 
 	genders = _as_list(filters.gender) if filters.gender else GENDERS
@@ -352,7 +352,7 @@ class StudentCount:
 		month = self.reference_month()
 		if not month:
 			return None
-		batches = [b for b in frappe.get_all("Batch", filters={"is_active": 1}, order_by="display_order asc", pluck="name")]
+		batches = [b for b in frappe.get_all("Tuition Batch", filters={"is_active": 1}, order_by="display_order asc", pluck="name")]
 		if self.filters.batch:
 			batches = [b for b in batches if b in _as_list(self.filters.batch)]
 

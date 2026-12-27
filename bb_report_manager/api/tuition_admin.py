@@ -125,7 +125,7 @@ class Layout:
 			"Standard",
 			filters=std_filters,
 			fields=["name", "group", "academic_order"],
-			order_by="academic_order asc, `group` asc",
+			order_by="academic_order asc, group asc",
 		)
 		self.by_name = {s.name: s for s in self.standards}
 		self.genders = _as_list(filters.gender) if filters.gender else GENDERS
@@ -371,7 +371,7 @@ def period_label(months, today):
 def batch_breakdown(members, standards, month_key, label, batch_filter=None):
 	"""Standard x current batch for a set of students (BatchBreakdown on the dashboard).
 	month_key "" means the whole period when a cell is opened."""
-	batches = frappe.get_all("Batch", filters={"is_active": 1}, order_by="display_order asc, name asc", pluck="name")
+	batches = frappe.get_all("Tuition Batch", filters={"is_active": 1}, order_by="display_order asc, name asc", pluck="name")
 	if batch_filter:
 		batches = [b for b in batches if b in _as_list(batch_filter)]
 	rows = []

@@ -65,6 +65,7 @@ export async function call<T>(name: string, args: Record<string, unknown> = {}, 
 		})
 	} catch (e) {
 		if ((e as Error).name === "AbortError") throw e
+		if (/taking too long/.test((e as Error).message)) throw new ApiError((e as Error).message)
 		throw new ApiError("Cannot reach the server. Check your connection and try again.")
 	}
 

@@ -120,7 +120,7 @@ def _standards(filters):
 	if filters.standard:
 		conditions["name"] = ("in", _as_list(filters.standard))
 	return frappe.get_all(
-		"Standard", filters=conditions, fields=["name", "academic_order"], order_by="academic_order asc, `group` asc"
+		"Standard", filters=conditions, fields=["name", "academic_order"], order_by="academic_order asc, group asc"
 	)
 
 
